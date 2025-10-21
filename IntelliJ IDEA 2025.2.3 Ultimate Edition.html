@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliJ IDEA 2025.2.3 Ultimate Edition安装指导</title>
+ <style>
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.8;
+      background-color: #fafafa;
+      color: #333;
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+    }
+    
+    /* 增加选中文本的背景色样式 */
+    ::selection {
+      color:  white;
+      background-color: #9D69E3;
+    }
+    
+    h1, h2 {
+      color: #0c63e4;
+    }
+    
+    code {
+      background: #f0f0f0;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    
+    pre {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    
+    img {
+      display: block;
+      margin: 1.5rem auto;
+      max-width: 100%;
+      border-radius: 8px;
+      transition: transform 0.25s ease;
+      cursor: zoom-in;
+    }
+    
+    img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+      z-index: 1000;
+      position: relative;
+    }
+    
+    #container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    #meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0;
+    }
+    
+    #link {
+      color: #0078d7;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    
+    #Author {
+      font-style: italic;
+      color: #555;
+    }
+    
+    #版权署名 {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+  <!-- <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f7fa;
+    }
+    #container {
+      width: 80%;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #title {
+      text-align: center;
+      color: #003366;
+    }
+    #meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+    #link {
+      color: #0078d7;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    #Author {
+      font-style: italic;
+      color: #555;
+    }
+    #background-content {
+      position: relative;
+      background-image: url("../img/IJ背景.svg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 40px;
+      border-radius: 10px;
+    }
+    #p1 {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      line-height: 1.8;
+      font-size: 16px;
+      color: #222;
+    }
+    #insall_content { 
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      line-height: 1.8;
+      font-size: 16px;
+      color: #222;
+    }
+    #版权署名 {
+      background: lightgray;
+      padding: 20px;
+      border-radius: 10px;
+      line-height: 1.8;
+      font-size: 16px;
+      color: #222;
+      text-align: center;
+      flex-direction: column;
+    }
+  </style>
+</head> -->
+<body>
+  <div id="container">
+    <h1 id="title">IntelliJ IDEA 2025.2.3 Ultimate Edition专业版安装指导</h1>
+   <div id="meta">
+      <a href="https://www.jetbrains.com/idea/" target="_blank" id="link">IntelliJ IDEA官网</a>
+      <span id="Author">Author: Rysby Zhang &nbsp;&nbsp;  &nbsp; Date: 2025 /10 /21</span>
+    </div><hr id="line">
+    <div id="background-content">
+      <h2 id="background_title">1.背景介绍:</h2>
+      <p id="p1" style="background-image: url('../img/IJ背景.svg') ; background-size: cover; background-position: center; background-repeat: no-repeat; padding: auto; border-radius: 10px; line-height: 1.8; font-size: 16px; color:#ffffff; text-shadow: 1px 1px 2px #000;">
+        IntelliJ IDEA 2025.1是一款功能强大的集成开发环境，在Java开发领域表现卓越，同时对多种编程语言提供良好支持。它全面支持Java 24的所有功能，让开发者能无缝使用最新语言特性。Kotlin开发方面有重大进展，默认启用K2模式，提升代码分析、内存效率和整体性能，还新增了Kotlin Notebook，为JVM开发者提供了适用于多种任务的交互式环境。其调试功能更加强大，可暂停和恢复监视求值，方便控制副作用。在AI方面，JetBrains AI升级后所有功能在IDE中免费提供，包括无限制代码补全和本地模型支持等，还引入了更智能的代码补全、对新云模型的支持、基于RAG的高级上下文感知以及多文件编辑新模式等，有效提高开发效率。此外，该版本在终端架构、用户界面、插件更新、Kotlin构建脚本依赖项解析等方面都有优化和改进，为开发者带来更舒适、高效的开发体验。
+      </p>
+    </div>
+    <div id="install_content">
+      <h2 id="install_title">2.安装步骤:</h2>
+      <p>
+        <span style="font-weight: bold; color: #9D69E3;">说明：</span>在下载目录内有两个压缩包分别是<span style="font-weight: bold; color: #003366;">idealU-2025.2.3.win.zip</span>和<span style="font-weight: bold; color: #003366;">Intellij IDEA 2025.1.zip</span>。
+        <span style="font-weight: bold; background-color: #ffffcc;">先下载旧版本Intellij IDEA 2025.1.zip</span>，当然也可以只下载旧版本，够用了。也可以下载新版本，但是新版本需要安装插件，安装插件需要旧版本，所以先下载旧版本。也就是说，<span style="font-weight: bold; color: #003366;">必须下载旧版本，不管是否需要新版本</span>。
+      </p>
+      <img src="../img/IJ文件压缩包图.png" alt="IJ文件压缩包图" style="width: 80%; height: auto;" >
+      <p>
+        <span style="font-weight: bold; color: #9D69E3;">安装步骤：</span>
+      </p>
+      <ol>
+        <li>
+          <span style="font-weight: bold; color: #003366;">解压Intellij IDEA 2025.1.zip</span>，解压到此处。
+          <br><br>
+          <img src="../img/解压.png" alt="IJ解压图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">鼠标右击（ideaIU-2025.1）选择【以管理员身份运行】</span>。
+          <br></br>
+          <img src="../img/运行安装exe旧版.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">按照提示安装即可</span>。
+          <br></br>
+          <img src="../img/下一步.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">修改路径地址中的第一个字符C可更改安装位置</span>（如：把C改为D软件将安装到D盘 路径不要包含中文字符哈），<span style="font-weight: bold; color: #003366;">点击【下一步】。</span>
+          <br></br>
+          <img src="../img/改盘.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">勾选所有项目（建议），点击【下一步】</span>
+          <br></br>
+          <img src="../img/勾选.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">点击【安装】</span>
+          <br></br>
+          <img src="../img/点击安装.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">等待安装完成...</span>
+          <br></br>
+          <img src="../img/安装中….png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #003366;">安装完成！</span>
+          <br></br>
+          <img src="../img/完成.png" alt="IJ安装图" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">解压破解软件：</span>
+          <span style="font-weight: bold; color: #003366;">打开安装包解压后的【IntelliJ IDEA 2025.1】文件夹：①鼠标右击【Crack】压缩包②选择电脑上安装的解压软件③点击【解压到 Crack】</span>
+          <span style="font-weight: bold; color: #D31475;">也可以使用电脑自带的软件解压，如WinRAR、7-Zip等。</span>
+          <br></br>
+          <img src="../img/破解.png" alt="破解" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">复制破解文件：</span>
+          <span style="font-weight: bold; color: #003366;">鼠标右击【jetbrains…】选择【复制】</span>
+          <br></br>
+          <img src="../img/复制破解.png" alt="复制" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">粘贴到系统级别的C盘：</span>
+          <span style="font-weight: bold; color: #003366;">打开电脑”C“盘，鼠标右击空白处选择【粘贴】</span>
+          <br></br>
+          <img src="../img/粘贴破解.png" alt="粘贴" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">继续在打开的【Crack】文件夹中，选中【bin】和【jbr】选择【复制】</span>
+          <br></br>
+          <img src="../img/复制bin.png" alt="复制bin" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">粘贴到IntelliJ IDEA 2025.1安装目录：</span>
+          <span style="font-weight: bold; color: #003366;">鼠标右击桌面【IntelliJ IDEA 2025.1】选择【打开文件所在的位置】</span>
+          <br></br>
+          <img src="../img/粘贴bin.png" alt="粘贴bin" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">点击路径地址栏中的【IntelliJ IDEA 2025.1】</span>
+          <span style="font-weight: bold; color: #003366;">打开IntelliJ IDEA 2025.1安装目录</span>
+          <br></br>
+          <img src="../img/点击路径.png" alt="点击路径" style="width: 80%; height: auto;" >
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">鼠标右击空白处选择【粘贴】</span>
+          <br></br>
+          <img src="../img/粘贴.png" alt="安装" style="width: 80%; height: auto;" ></img>
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">点击【替换目标中的文件】</span>
+          <br></br>
+          <img src="../img/替换.png" alt="安装" style="width: 80%; height: auto;" ></img>
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #D31475;">环境配置（重要！！！）</span>
+          <br></br>
+          <span style="font-weight: bold; color: #003366;">a.复制安装目录，并记住</span>
+          <br>
+         例如：<span style="font-weight: bold; font-family: 'Courier New'; font-style: italic; text-decoration: underline; text-decoration-color: gray;">D:\Program Files\JetBrains\IntelliJ IDEA 2025.1</span>           <br><br>
+          <img src="../img/安装目录.png" alt="安装" style="width: 80%; height: auto;" ></img>
+          <br></br>
+          <span style="font-weight: bold; color: #003366;">b.找到刚刚bin文件夹，打开:</span>
+          <br><br>
+          <img src="../img/点击bin.png" alt="bin" style="width: 80%; height: auto;">
+          <br><br>
+          <span style="font-weight: bold; color: #003366;">c.找到【idea.properties】文件，右键打开:</span>
+          <br><br>
+          <img src="../img/idea.png" alt="idea" style="width: 80%; height: auto;">
+          <br><br>
+          <span style="font-weight: bold; color: #003366;">d.建议使用专业文本编辑器进行修改，如：TXT-Editor、Notepad++、Sublime Text、VSCode...</span>
+          <br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当然，使用专业文本编辑器只是为了方便，你也可以使用记事本进行修改。
+          <br><br>
+            <span style="font-weight: bold; color: #003366;">e.修改文件内容：</span>
+             <img src="../img/编辑.png" alt="编辑" style="width: 80%; height: auto;">
+            <br><br>
+             下滑到文件末尾添加下面的内容（在前面的安装目录D:\Program Files\JetBrains\IntelliJ IDEA 2025.1后面添加哈）：
+          <pre style="font-family: 'Courier New'; font-style: italic; font-weight: bold; color: #D31475; width: 50%; height: auto;">
+            <code>
+              idea.system.path=D:/Program Files/JetBrains/IntelliJ IDEA 2025.1/system
+              idea.config.path=D:/Program Files/JetBrains/IntelliJ IDEA 2025.1/config
+              idea.log.path=D:/Program Files/JetBrains/IntelliJ IDEA 2025.1/log
+              idea.plugins.path=D:/Program Files/JetBrains/IntelliJ IDEA 2025.1/config/plugins
+            </code>
+          </pre>
+          如图所示，添加到文件末尾：
+          <img src="../img/添加.png" alt="添加" style="width: 80%; height: auto;">
+        </li>
+        <li>
+          保存并退出，然后启动IDEA。
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">鼠标右击桌面【IntelliJ IDEA 2025.1】图标，点击【以管理员身份运行】（注意：如果弹出需要登陆或许可有问题，请关闭软件，重新以管理员身份运行）</span>
+          <img src="../img/执行.png" alt="执行" style="width: 80%; height: auto;">
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">点击【下一个】<span style="font-style: italic; font-weight: bold; color: #D31475;">（看个人需求， 不推荐使用中文语言包哈）</span>，勾选【我确认我已……】，点击【继续】</span>
+          <br><br>
+          <img src="../img/下一个.png" alt="下一个" style="width: 80%; height: auto;">
+          <img src="../img/继续.png" alt="继续" style="width: 80%; height: auto;">
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">点击【不发送】（注意：如果弹出试用的界面，请关闭软件后重新以管理员身份运行）</span>
+          <img src="../img/不发.png" alt="不发送" style="width: 80%; height: auto;"></img>
+        </li>
+        <li>
+          <span style="font-weight: bold; color: #9D69E3;">恭喜啦~ 安装完成~</span>
+          <br><br>
+          <img src="../img/完成2.png" alt="安装完成" style="width: 80%; height: auto;"></img>
+          <br>
+          查看安装目录D:\Program Files\JetBrains\IntelliJ IDEA 2025.2.3 是否有以下文件夹：
+          <br>
+          <img src="../img/目录.png" alt="安装目录" style="width: 80%; height: auto;"></img>
+          <br>
+          还有config目录下的plugins文件夹（用于存储下载的codeAI补全插件）
+          </br>
+        </li>
+      </ol>
+    </div>
+    <div id = "settings">
+      <h2> 3.设置</h2>
+      <ol>
+        <li>
+          <span style="font-weight: bold; color: #003366;">打开IDEA左下角【settings】</span>
+          <br><br>
+          <img src="../img/设置.png" alt="">
+        </li>
+        <li>
+          按该路径：Build, Execution, Deployment > Compiler > Java Compiler
+          <br>
+          找到并选择jdk版本 如果没有安装jdk到D盘，请安装。建议11以上版本，由于篇幅原因，不再赘述。 
+          <br>
+          <a href="https://blog.csdn.net/tiehou/article/details/129575138" target="_blank" style="font-weight: bold; color: #003366;"> jdk17安装教程</a>
+          <br>
+          <img src="../img/java.png" alt="java" width="500px">
+        </li>
+        好了，剩下的不想写了，太累了😮‍💨😮‍💨。具体配置及使用请参考下面视频：
+        <br>
+        <ol>
+          <li>
+            <span style="font-weight: bold; color: #003366;">maven安装与配置（maven压缩包已提供在网盘）：</span> 
+          </li>
+          <br> <br>
+          <!-- <video src="../video/maven安装与配置——使用Clipchamp制作.mp4" width="80%" height="auto" controls></video> -->
+          <video src="http://t4h7siy60.hn-bkt.clouddn.com/maven2.mp4" width="80%" height="auto" controls></video>
+          <li>
+            <span style="font-weight: bold; color: #003366;">maven仓库配置：</span>
+            <br><br>
+            <!-- <video src="../video/maven仓库配置——使用Clipchamp制作.mp4" width="80%" height="auto" controls></video> -->
+            <video src="http://t4h7siy60.hn-bkt.clouddn.com/maven1.mp4" width="80%" height="auto" controls></video>
+          </li>
+        </ol>
+    </div>
+    <div class="@right">
+      <h2 >3.版本查看及Code共享</h2>
+      <img src="../img/查看版本.png" alt="查看版本" style="width: 80%; height: auto;">
+      <img src="../img/信息.png" alt="信息" style="width: 80%; height: auto;">
+    </div>
+    <h2 style="color: #D31475;">⚠️注意：</h2>
+    <span style="font-weight: bold; color: #D31475;">域名建议使用GitHub个人域名</span>
+    <br>
+    <a href="https://GitHub.com/zhangzhaorui200050207" target="_blank" style="font-weight: bold; color: #003366;">https://GitHub.com/zhangzhaorui200050207（我的个人域名）</a>
+    <br>
+    访问后，能够看到个人仓库，说明配置成功。但是我的空空如也😄😄，以后可以通过个人域名访问对方公开仓库哈~可以尝试自己登录gethub账号，创建一个公开仓库，然后将项目代码上传到该仓库。
+    <br><a href="https://gethub.com" target="_blank" style="font-weight: bold; color: #003366;">GetHub官网（科学上网后才能访问官网，有时候不需要科学上网哈，比如打开个人域名，加油！你也可以建立个人域名）</a></br>
+    <pre style="background-color: #f5f5f5; font-size: 18px;">
+      <code>
+        &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+        &lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+            &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+        
+            <span style="font-weight: bold; color: #D31475;">&lt;groupId&gt;io.github.zhangzhaorui200050207&lt;/groupId&gt;</span>
+            &lt;artifactId&gt;maven-proect01&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        
+            &lt;properties&gt;
+                &lt;maven.compiler.source&gt;11&lt;/maven.compiler.source&gt;
+                &lt;maven.compiler.target&gt;11&lt;/maven.compiler.target&gt;
+                &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+            &lt;/properties&gt;
+        
+        &lt;/project&gt;
+      </code>
+    </pre>
+    😮‍💨写到这又累了，新版本不安装了，算了。。。
+  </div>
+  <div id="版权署名">
+    <p>Copyright © 2025 <a href="https://github.com/zhangzhaorui200050207" target="_blank" style="font-weight: bold; color: #003366; text-decoration: none;">@Rysby Zhang.</a></p>
+  </div>
+</body>
+</html>
